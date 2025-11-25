@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavarino Limited - Vet's Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #5D4037;
+            --primary: #795548;
+            --primary-light: #8D6E63;
+            --secondary: #A1887F;
+            --secondary-light: #BCAAA4;
+            --secondary-dark: #4E342E;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --medium-gray: #E0E0E0;
+            --dark-gray: #424242;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f5f5 0%, #efebe9 100%);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .login-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .login-header h1 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: var(--dark-gray);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .required::after {
+            content: " *";
+            color: #d32f2f;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 2;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.75rem;
+            padding-left: 45px;
+            padding-right: 50px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.1);
+        }
+
+        .input-wrapper input.error {
+            border-color: #d32f2f;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .remember-me label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-message, .success-message {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            background: #ffebee;
+        }
+
+        .success-message {
+            color: #2e7d32;
+            background: #e8f5e9;
+        }
+
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .loading-indicator i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 0 0 auto;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #FFD600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #FFD600;
+            background: rgba(255, 214, 0, 0.1);
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem 0;
+            width: 100%;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, var(--white) 0%, #f9f9f9 100%);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease;
+            border-top: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .welcome-section h2 i {
+            color: #FFD600;
+        }
+
+        .welcome-section p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+        }
+
+        /* Category Cards */
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, var(--white) 0%, #fafafa 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+            min-height: 200px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-card i {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--dark-gray);
+        }
+
+        /* Sub-category Section */
+        .sub-category-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .sub-category-section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--light-gray);
+        }
+
+        .section-title i {
+            color: #FFD600;
+            font-size: 1.5rem;
+        }
+
+        .back-btn {
+            background: var(--medium-gray);
+            color: var(--dark-gray);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn:hover {
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--white) 0%, #fafafa 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #FFD600;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .card-description {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .card-button:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .card-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Form Section */
+        .form-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group select.error {
+            border-color: #d32f2f;
+        }
+
+        .form-group input:disabled,
+        .form-group select:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--medium-gray);
+            color: var(--dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .search-container {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-container button {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-container button:hover {
+            background: var(--primary-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--medium-gray);
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:hover {
+            background-color: rgba(121, 85, 72, 0.05);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            color: var(--primary-dark);
+            transform: scale(1.2);
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 2rem;
+            color: var(--dark-gray);
+            font-style: italic;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.5rem;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #1565C0;
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+            max-width: 400px;
+        }
+
+        .toast.success {
+            background: #4CAF50;
+        }
+
+        .toast.error {
+            background: #d32f2f;
+        }
+
+        .toast.info {
+            background: #2196F3;
+        }
+
+        .toast.warning {
+            background: #FF9800;
+        }
+
+        .toast i {
+            font-size: 1.2rem;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-overlay .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #FFD600;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+                border-radius: 0 0 12px 12px;
+                padding: 0;
+                box-shadow: var(--shadow);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            nav.active {
+                max-height: 400px;
+                padding: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav a,
+            .logout-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .category-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-tractor"></i>
+                <h1>Cavarino Limited</h1>
+                <p>Vet's Portal - Livestock Management</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="username" required placeholder="Enter username">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" required placeholder="Enter password">
+                        <button type="button" class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <button type="submit" class="login-btn" id="loginButton">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message">Login successful!</div>
+                <div id="loadingIndicator" class="loading-indicator">
+                    <i class="fas fa-spinner"></i> Verifying credentials...
+                </div>
+            </form>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: #E3F2FD; border-radius: 8px; font-size: 0.85rem;">
+                <strong>Demo Credentials:</strong><br>
+                Username: <code>admin</code><br>
+                Password: <code>pass123</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-stethoscope"></i>
+                        <h1>Cavarino Limited - Vet's Portal</h1>
+                    </div>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav id="mainNav">
+                        <ul>
+                            <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                            <li><a href="#" class="nav-link" data-page="reports">Reports</a></li>
+                            <li>
+                                <button class="logout-btn" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </button>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <!-- Dashboard Section -->
+                <section id="dashboardSection" class="welcome-section">
+                    <h2>
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Livestock Management System</span>
+                    </h2>
+                    <p>Welcome to Cavarino Limited's Vet's Portal. Track and manage all your livestock records efficiently.</p>
+                    
+                    <div class="category-cards">
+                        <div class="category-card" data-category="breeding">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Breeding Records</h3>
+                            <p>Track breeding data for different livestock species</p>
+                        </div>
+                        <div class="category-card" data-category="clinical">
+                            <i class="fas fa-stethoscope"></i>
+                            <h3>Clinical Records</h3>
+                            <p>Manage clinical data for different livestock categories</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Breeding Records Section -->
+                <section class="sub-category-section" id="breeding-subcategory">
+                    <button class="back-btn" onclick="showSection('dashboardSection')">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Breeding Records Management</span>
+                    </h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <h3 class="card-title">Piggery</h3>
+                            </div>
+                            <p class="card-description">Track and manage pig breeding records including sows, boars, and piglets.</p>
+                            <button class="card-button" onclick="showSection('piggery-management')">
+                                <i class="fas fa-edit"></i> Manage Piggery
+                            </button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-sheep"></i>
+                                </div>
+                                <h3 class="card-title">Sheep</h3>
+                            </div>
+                            <p class="card-description">Monitor sheep breeding metrics including ewes, rams, and lambs.</p>
+                            <button class="card-button" onclick="showToast('Sheep breeding management coming soon', 'info')">
+                                <i class="fas fa-edit"></i> Update Data
+                            </button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-cow"></i>
+                                </div>
+                                <h3 class="card-title">Cows</h3>
+                            </div>
+                            <p class="card-description">Track cattle breeding data including cows, bulls, and calves.</p>
+                            <button class="card-button" onclick="showToast('Cattle breeding management coming soon', 'info')">
+                                <i class="fas fa-edit"></i> Update Data
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Piggery Management Section -->
+                <section class="sub-category-section" id="piggery-management">
+                    <button class="back-btn" onclick="showSection('breeding-subcategory')">
+                        <i class="fas fa-arrow-left"></i> Back to Breeding Records
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-piggy-bank"></i>
+                        <span>Piggery Management</span>
+                    </h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-female"></i>
+                                </div>
+                                <h3 class="card-title">Add Sow</h3>
+                            </div>
+                            <p class="card-description">Add a new sow to the system with ID, breed, and other details.</p>
+                            <button class="card-button" onclick="showSection('add-sow-form')">
+                                <i class="fas fa-plus"></i> Add Sow
+                            </button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-male"></i>
+                                </div>
+                                <h3 class="card-title">Add Boar</h3>
+                            </div>
+                            <p class="card-description">Add a new boar to the system with ID, breed, and other details.</p>
+                            <button class="card-button" onclick="showSection('add-boar-form')">
+                                <i class="fas fa-plus"></i> Add Boar
+                            </button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <h3 class="card-title">Add Breeding Record</h3>
+                            </div>
+                            <p class="card-description">Record a new breeding event with sow and boar details.</p>
+                            <button class="card-button" onclick="showAddBreedingRecordForm()">
+                                <i class="fas fa-plus"></i> Add Breeding Record
+                            </button>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <h3 class="card-title">View Breeding Records</h3>
+                            </div>
+                            <p class="card-description">View, search, and edit existing breeding records.</p>
+                            <button class="card-button" onclick="showViewBreedingRecords()">
+                                <i class="fas fa-search"></i> View Records
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add Sow Form -->
+                <section class="form-section" id="add-sow-form">
+                    <button class="back-btn" onclick="showSection('piggery-management')">
+                        <i class="fas fa-arrow-left"></i> Back to Piggery Management
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-female"></i>
+                        <span>Add Sow</span>
+                    </h2>
+                    <div class="form-container">
+                        <form id="addSowForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sowId" class="required">SOW ID</label>
+                                    <input type="text" id="sowId" name="sowId" required placeholder="e.g., SOW001">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sowDob">Date of Birth</label>
+                                    <input type="date" id="sowDob" name="dob">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sowBreed">Breed</label>
+                                    <input type="text" id="sowBreed" name="breed" placeholder="e.g., Yorkshire">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sowTotalLitterNo">Total Litter No.</label>
+                                    <input type="number" id="sowTotalLitterNo" name="totalLitterNo" min="0" value="0">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label for="sowNotes">Notes</label>
+                                    <textarea id="sowNotes" name="notes" rows="3" placeholder="Additional information about the sow"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="showSection('piggery-management')">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitSowBtn">
+                                    <i class="fas fa-save"></i> Save Sow
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Add Boar Form -->
+                <section class="form-section" id="add-boar-form">
+                    <button class="back-btn" onclick="showSection('piggery-management')">
+                        <i class="fas fa-arrow-left"></i> Back to Piggery Management
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-male"></i>
+                        <span>Add Boar</span>
+                    </h2>
+                    <div class="form-container">
+                        <form id="addBoarForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="boarId" class="required">BOAR ID</label>
+                                    <input type="text" id="boarId" name="boarId" required placeholder="e.g., BOAR001">
+                                </div>
+                                <div class="form-group">
+                                    <label for="boarDob">Date of Birth</label>
+                                    <input type="date" id="boarDob" name="dob">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="boarBreed">Breed</label>
+                                    <input type="text" id="boarBreed" name="breed" placeholder="e.g., Duroc">
+                                </div>
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label for="boarNotes">Notes</label>
+                                    <textarea id="boarNotes" name="notes" rows="3" placeholder="Additional information about the boar"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="showSection('piggery-management')">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBoarBtn">
+                                    <i class="fas fa-save"></i> Save Boar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Add Breeding Record Form -->
+                <section class="form-section" id="add-breeding-record-form">
+                    <button class="back-btn" onclick="showSection('piggery-management')">
+                        <i class="fas fa-arrow-left"></i> Back to Piggery Management
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Add Breeding Record</span>
+                    </h2>
+                    <div class="info-box">
+                        <p><i class="fas fa-info-circle"></i> <strong>Note:</strong> Service dates and pregnancy check dates will be automatically calculated based on Service Date 1.</p>
+                    </div>
+                    <div class="form-container">
+                        <form id="addBreedingRecordForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="brSowId" class="required">SOW ID</label>
+                                    <select id="brSowId" name="sowId" required>
+                                        <option value="">-- Select Sow --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="brBoarId" class="required">BOAR ID</label>
+                                    <select id="brBoarId" name="boarId" required>
+                                        <option value="">-- Select Boar --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="brServiceDate1" class="required">SERVICE DATE 1</label>
+                                    <input type="date" id="brServiceDate1" name="serviceDate1" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label for="brNotes">NOTES</label>
+                                    <textarea id="brNotes" name="notes" rows="3" placeholder="Additional notes about this breeding event"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="showSection('piggery-management')">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBreedingRecordBtn">
+                                    <i class="fas fa-save"></i> Save Breeding Record
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- View Breeding Records Section -->
+                <section class="form-section" id="view-breeding-records">
+                    <button class="back-btn" onclick="showSection('piggery-management')">
+                        <i class="fas fa-arrow-left"></i> Back to Piggery Management
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-eye"></i>
+                        <span>View Breeding Records</span>
+                    </h2>
+                    <div class="table-container">
+                        <div class="search-container">
+                            <input type="text" id="searchBreedingRecords" placeholder="Search by Record ID, Sow ID, Boar ID, or Status...">
+                            <button onclick="searchBreedingRecordsTable()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table id="breedingRecordsTable">
+                                <thead>
+                                    <tr>
+                                        <th>RECORD ID</th>
+                                        <th>SOW ID</th>
+                                        <th>BOAR ID</th>
+                                        <th>SERVICE DATE 1</th>
+                                        <th>SERVICE DATE 2</th>
+                                        <th>SERVICE DATE 3</th>
+                                        <th>PREG. CHECK 1</th>
+                                        <th>PREG. CHECK 2</th>
+                                        <th>PREG. CHECK 3</th>
+                                        <th>STATUS</th>
+                                        <th>CONFIRMED DATE</th>
+                                        <th>FARROWING DATE</th>
+                                        <th>LITTER No.</th>
+                                        <th>NOTES</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="breedingRecordsTableBody">
+                                    <tr>
+                                        <td colspan="15" class="no-records">
+                                            <i class="fas fa-spinner fa-spin"></i> Loading records...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Clinical Records Section -->
+                <section class="sub-category-section" id="clinical-subcategory">
+                    <button class="back-btn" onclick="showSection('dashboardSection')">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                    <h2 class="section-title">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Clinical Records Management</span>
+                    </h2>
+                    <div style="padding: 2rem; background: #FFF3E0; border-left: 4px solid #FF9800; border-radius: 8px; margin-bottom: 2rem;">
+                        <p style="margin: 0; color: #E65100; font-weight: 500;">
+                            <i class="fas fa-tools"></i> System Development in Progress - Clinical Records Module Coming Soon
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>
+                    <i class="fas fa-copyright"></i> 
+                    2025 Cavarino Limited - Vet's Portal. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Edit Breeding Record Modal -->
+    <div id="editBreedingRecordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-edit"></i>
+                    Edit Breeding Record
+                </h2>
+                <button class="close-modal" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="info-box">
+                <p><i class="fas fa-info-circle"></i> <strong>Note:</strong> Confirmed Pregnant Date must be one of the Pregnancy Check Dates. Expected Farrowing Date will be calculated automatically (Confirmed Date + 94 days).</p>
+            </div>
+            <form id="editBreedingRecordForm">
+                <input type="hidden" id="editRecordId" name="recordId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>SOW ID</label>
+                        <input type="text" id="editSowId" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>BOAR ID</label>
+                        <input type="text" id="editBoarId" disabled>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>SERVICE DATE 1</label>
+                        <input type="text" id="editServiceDate1" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>SERVICE DATE 2</label>
+                        <input type="text" id="editServiceDate2" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>SERVICE DATE 3</label>
+                        <input type="text" id="editServiceDate3" disabled>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>PREGNANCY CHECK DATE 1</label>
+                        <input type="text" id="editPregCheck1" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>PREGNANCY CHECK DATE 2</label>
+                        <input type="text" id="editPregCheck2" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>PREGNANCY CHECK DATE 3</label>
+                        <input type="text" id="editPregCheck3" disabled>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPregnancyStatus">PREGNANCY STATUS</label>
+                        <select id="editPregnancyStatus" name="pregnancyStatus">
+                            <option value="Pending">Pending</option>
+                            <option value="Pregnant">Pregnant</option>
+                            <option value="Not Pregnant">Not Pregnant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editConfirmedDate">CONFIRMED PREGNANT DATE</label>
+                        <select id="editConfirmedDate" name="confirmedPregnantDate">
+                            <option value="">-- Select Date --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editLitterNo">LITTER No.</label>
+                        <input type="number" id="editLitterNo" name="litterNo" min="1" placeholder="e.g., 1">
+                    </div>
+                    <div class="form-group">
+                        <label>EXPECTED FARROWING DATE</label>
+                        <input type="text" id="editFarrowingDate" disabled placeholder="Auto-calculated">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="editNotes">NOTES</label>
+                        <textarea id="editNotes" name="notes" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        
+        // IMPORTANT: REPLACE THIS WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby8__5tS8tHCgXBwN9mnyvHXr0Qy2okxYJQUSzUOhs-jXvoSYAl82FfjGK5xQwE02Uuzg/exec';
+        
+        // Set to false when you have the script URL
+        const DEV_MODE = false;
+        
+        // Cache for sows and boars
+        let sowsCache = [];
+        let boarsCache = [];
+        let breedingRecordsCache = [];
+        
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        
+        function showToast(message, type = 'info') {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = document.createElement('i');
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 
+                             type === 'error' ? 'fas fa-exclamation-circle' : 
+                             type === 'warning' ? 'fas fa-exclamation-triangle' :
+                             'fas fa-info-circle';
+            
+            const text = document.createElement('span');
+            text.textContent = message;
+            
+            toast.appendChild(icon);
+            toast.appendChild(text);
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.welcome-section, .sub-category-section, .form-section').forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('active');
+            });
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                targetSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        function showLoading(show = true) {
+            const overlay = document.getElementById('loadingOverlay');
+            if (show) {
+                overlay.classList.add('active');
+            } else {
+                overlay.classList.remove('active');
+            }
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            try {
+                const date = new Date(dateString);
+                return date.toISOString().split('T')[0];
+            } catch (e) {
+                return dateString;
+            }
+        }
+        
+        function addDays(dateString, days) {
+            if (!dateString) return '';
+            try {
+                const date = new Date(dateString);
+                date.setDate(date.getDate() + days);
+                return date.toISOString().split('T')[0];
+            } catch (e) {
+                return '';
+            }
+        }
+        
+        // ============================================
+        // API FUNCTIONS
+        // ============================================
+        
+        async function callGoogleScript(action, data = {}) {
+            if (DEV_MODE) {
+                console.log('DEV MODE: Simulating API call', { action, data });
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                return {
+                    success: true,
+                    message: `${action} completed successfully (DEV MODE)`
+                };
+            }
+            
+            try {
+                console.log('Calling Google Script:', { action, data });
+                
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                    },
+                    body: JSON.stringify({
+                        action: action,
+                        ...data
+                    })
+                });
+                
+                const result = await response.json();
+                console.log('Response received:', result);
+                
+                return result;
+                
+            } catch (error) {
+                console.error('API Error:', error);
+                return {
+                    success: false,
+                    message: 'Connection error: ' + error.message
+                };
+            }
+        }
+        
+        // ============================================
+        // SOW MANAGEMENT
+        // ============================================
+        
+        async function loadSows() {
+            try {
+                const result = await callGoogleScript('getSows');
+                if (result.success) {
+                    sowsCache = result.data;
+                    console.log('Loaded sows:', sowsCache.length);
+                    return sowsCache;
+                }
+                return [];
+            } catch (error) {
+                console.error('Error loading sows:', error);
+                return [];
+            }
+        }
+        
+        async function submitSowForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = document.getElementById('submitSowBtn');
+            
+            const sowId = document.getElementById('sowId').value.trim();
+            
+            if (!sowId) {
+                showToast('Please enter a SOW ID', 'error');
+                document.getElementById('sowId').classList.add('error');
+                document.getElementById('sowId').focus();
+                return;
+            }
+            
+            document.getElementById('sowId').classList.remove('error');
+            
+            const formData = {
+                sowId: sowId,
+                dob: document.getElementById('sowDob').value || '',
+                breed: document.getElementById('sowBreed').value.trim() || '',
+                totalLitterNo: document.getElementById('sowTotalLitterNo').value || '0',
+                notes: document.getElementById('sowNotes').value.trim() || ''
+            };
+            
+            console.log('Submitting sow data:', formData);
+            
+            showLoading(true);
+            submitBtn.disabled = true;
+            
+            try {
+                const result = await callGoogleScript('addSow', formData);
+                
+                showLoading(false);
+                submitBtn.disabled = false;
+                
+                if (result.success) {
+                    showToast(result.message || `Sow ${formData.sowId} added successfully!`, 'success');
+                    form.reset();
+                    await loadSows(); // Refresh cache
+                    
+                    setTimeout(() => {
+                        showSection('piggery-management');
+                    }, 1500);
+                } else {
+                    if (result.duplicate) {
+                        showToast(result.message, 'warning');
+                        document.getElementById('sowId').classList.add('error');
+                        document.getElementById('sowId').focus();
+                    } else {
+                        showToast(result.message || 'Error adding sow', 'error');
+                    }
+                }
+            } catch (error) {
+                showLoading(false);
+                submitBtn.disabled = false;
+                console.error('Submit error:', error);
+                showToast('Error submitting form: ' + error.message, 'error');
+            }
+        }
+        
+        // ============================================
+        // BOAR MANAGEMENT
+        // ============================================
+        
+        async function loadBoars() {
+            try {
+                const result = await callGoogleScript('getBoars');
+                if (result.success) {
+                    boarsCache = result.data;
+                    console.log('Loaded boars:', boarsCache.length);
+                    return boarsCache;
+                }
+                return [];
+            } catch (error) {
+                console.error('Error loading boars:', error);
+                return [];
+            }
+        }
+        
+        async function submitBoarForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = document.getElementById('submitBoarBtn');
+            
+            const boarId = document.getElementById('boarId').value.trim();
+            
+            if (!boarId) {
+                showToast('Please enter a BOAR ID', 'error');
+                document.getElementById('boarId').classList.add('error');
+                document.getElementById('boarId').focus();
+                return;
+            }
+            
+            document.getElementById('boarId').classList.remove('error');
+            
+            const formData = {
+                boarId: boarId,
+                dob: document.getElementById('boarDob').value || '',
+                breed: document.getElementById('boarBreed').value.trim() || '',
+                notes: document.getElementById('boarNotes').value.trim() || ''
+            };
+            
+            console.log('Submitting boar data:', formData);
+            
+            showLoading(true);
+            submitBtn.disabled = true;
+            
+            try {
+                const result = await callGoogleScript('addBoar', formData);
+                
+                showLoading(false);
+                submitBtn.disabled = false;
+                
+                if (result.success) {
+                    showToast(result.message || `Boar ${formData.boarId} added successfully!`, 'success');
+                    form.reset();
+                    await loadBoars(); // Refresh cache
+                    
+                    setTimeout(() => {
+                        showSection('piggery-management');
+                    }, 1500);
+                } else {
+                    if (result.duplicate) {
+                        showToast(result.message, 'warning');
+                        document.getElementById('boarId').classList.add('error');
+                        document.getElementById('boarId').focus();
+                    } else {
+                        showToast(result.message || 'Error adding boar', 'error');
+                    }
+                }
+            } catch (error) {
+                showLoading(false);
+                submitBtn.disabled = false;
+                console.error('Submit error:', error);
+                showToast('Error submitting form: ' + error.message, 'error');
+            }
+        }
+        
+        // ============================================
+        // BREEDING RECORD MANAGEMENT
+        // ============================================
+        
+        async function showAddBreedingRecordForm() {
+            showLoading(true);
+            
+            // Load sows and boars
+            await loadSows();
+            await loadBoars();
+            
+            // Populate dropdowns
+            const sowSelect = document.getElementById('brSowId');
+            const boarSelect = document.getElementById('brBoarId');
+            
+            sowSelect.innerHTML = '<option value="">-- Select Sow --</option>';
+            boarSelect.innerHTML = '<option value="">-- Select Boar --</option>';
+            
+            sowsCache.forEach(sow => {
+                const option = document.createElement('option');
+                option.value = sow['SOW ID'];
+                option.textContent = sow['SOW ID'];
+                sowSelect.appendChild(option);
+            });
+            
+            boarsCache.forEach(boar => {
+                const option = document.createElement('option');
+                option.value = boar['BOAR ID'];
+                option.textContent = boar['BOAR ID'];
+                boarSelect.appendChild(option);
+            });
+            
+            showLoading(false);
+            showSection('add-breeding-record-form');
+        }
+        
+        async function submitBreedingRecordForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = document.getElementById('submitBreedingRecordBtn');
+            
+            const sowId = document.getElementById('brSowId').value.trim();
+            const boarId = document.getElementById('brBoarId').value.trim();
+            const serviceDate1 = document.getElementById('brServiceDate1').value;
+            
+            let hasError = false;
+            
+            if (!sowId) {
+                showToast('Please select a SOW ID', 'error');
+                document.getElementById('brSowId').classList.add('error');
+                hasError = true;
+            } else {
+                document.getElementById('brSowId').classList.remove('error');
+            }
+            
+            if (!boarId) {
+                showToast('Please select a BOAR ID', 'error');
+                document.getElementById('brBoarId').classList.add('error');
+                hasError = true;
+            } else {
+                document.getElementById('brBoarId').classList.remove('error');
+            }
+            
+            if (!serviceDate1) {
+                showToast('Please enter SERVICE DATE 1', 'error');
+                document.getElementById('brServiceDate1').classList.add('error');
+                hasError = true;
+            } else {
+                document.getElementById('brServiceDate1').classList.remove('error');
+            }
+            
+            if (hasError) {
+                return;
+            }
+            
+            const formData = {
+                sowId: sowId,
+                boarId: boarId,
+                serviceDate1: serviceDate1,
+                notes: document.getElementById('brNotes').value.trim() || ''
+            };
+            
+            console.log('Submitting breeding record data:', formData);
+            
+            showLoading(true);
+            submitBtn.disabled = true;
+            
+            try {
+                const result = await callGoogleScript('addBreedingRecord', formData);
+                
+                showLoading(false);
+                submitBtn.disabled = false;
+                
+                if (result.success) {
+                    showToast(result.message || 'Breeding record added successfully!', 'success');
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        showSection('piggery-management');
+                    }, 1500);
+                } else {
+                    showToast(result.message || 'Error adding breeding record', 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                submitBtn.disabled = false;
+                console.error('Submit error:', error);
+                showToast('Error submitting form: ' + error.message, 'error');
+            }
+        }
+        
+        async function showViewBreedingRecords() {
+            showLoading(true);
+            showSection('view-breeding-records');
+            
+            await loadBreedingRecords();
+            
+            showLoading(false);
+        }
+        
+        async function loadBreedingRecords() {
+            try {
+                const result = await callGoogleScript('getBreedingRecords');
+                
+                if (result.success) {
+                    breedingRecordsCache = result.data;
+                    displayBreedingRecords(breedingRecordsCache);
+                } else {
+                    showToast(result.message || 'Error loading breeding records', 'error');
+                    document.getElementById('breedingRecordsTableBody').innerHTML = `
+                        <tr>
+                            <td colspan="15" class="no-records">
+                                <i class="fas fa-exclamation-triangle"></i> Error loading records
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading breeding records:', error);
+                showToast('Error loading breeding records: ' + error.message, 'error');
+            }
+        }
+        
+        function displayBreedingRecords(records) {
+            const tbody = document.getElementById('breedingRecordsTableBody');
+            
+            if (!records || records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="15" class="no-records">
+                            <i class="fas fa-inbox"></i> No breeding records found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = '';
+            
+            records.forEach(record => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${record['RECORD ID'] || ''}</td>
+                    <td>${record['SOW ID'] || ''}</td>
+                    <td>${record['BOAR ID'] || ''}</td>
+                    <td>${formatDate(record['SERVICE DATE 1']) || ''}</td>
+                    <td>${formatDate(record['SERVICE DATE 2']) || ''}</td>
+                    <td>${formatDate(record['SERVICE DATE 3']) || ''}</td>
+                    <td>${formatDate(record['PREGNANCY CHECK DATE 1']) || ''}</td>
+                    <td>${formatDate(record['PREGNANCY CHECK DATE 2']) || ''}</td>
+                    <td>${formatDate(record['PREGNANCY CHECK DATE 3']) || ''}</td>
+                    <td>${record['PREGNANCY STATUS'] || ''}</td>
+                    <td>${formatDate(record['CONFIRMED PREGNANT DATE']) || ''}</td>
+                    <td>${formatDate(record['EXPECTED FARROWING DATE']) || ''}</td>
+                    <td>${record['LITTER No.'] || ''}</td>
+                    <td>${record['NOTES'] || ''}</td>
+                    <td>
+                        <button class="action-btn" onclick='openEditModal(${JSON.stringify(record)})' title="Edit Record">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function searchBreedingRecordsTable() {
+            const searchTerm = document.getElementById('searchBreedingRecords').value.toLowerCase();
+            const tbody = document.getElementById('breedingRecordsTableBody');
+            const rows = tbody.getElementsByTagName('tr');
+            
+            let visibleCount = 0;
+            
+            for (let i = 0; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let found = false;
+                
+                for (let j = 0; j < cells.length - 1; j++) { // Exclude action column
+                    if (cells[j].textContent.toLowerCase().includes(searchTerm)) {
+                        found = true;
+                        break;
+                    }
+                }
+                
+                rows[i].style.display = found ? '' : 'none';
+                if (found) visibleCount++;
+            }
+            
+            if (visibleCount === 0 && searchTerm) {
+                showToast('No matching records found', 'info');
+            }
+        }
+        
+        function openEditModal(record) {
+            console.log('Opening edit modal for:', record);
+            
+            // Populate form fields
+            document.getElementById('editRecordId').value = record['RECORD ID'] || '';
+            document.getElementById('editSowId').value = record['SOW ID'] || '';
+            document.getElementById('editBoarId').value = record['BOAR ID'] || '';
+            document.getElementById('editServiceDate1').value = formatDate(record['SERVICE DATE 1']) || '';
+            document.getElementById('editServiceDate2').value = formatDate(record['SERVICE DATE 2']) || '';
+            document.getElementById('editServiceDate3').value = formatDate(record['SERVICE DATE 3']) || '';
+            document.getElementById('editPregCheck1').value = formatDate(record['PREGNANCY CHECK DATE 1']) || '';
+            document.getElementById('editPregCheck2').value = formatDate(record['PREGNANCY CHECK DATE 2']) || '';
+            document.getElementById('editPregCheck3').value = formatDate(record['PREGNANCY CHECK DATE 3']) || '';
+            document.getElementById('editPregnancyStatus').value = record['PREGNANCY STATUS'] || 'Pending';
+            document.getElementById('editLitterNo').value = record['LITTER No.'] || '';
+            document.getElementById('editNotes').value = record['NOTES'] || '';
+            document.getElementById('editFarrowingDate').value = formatDate(record['EXPECTED FARROWING DATE']) || '';
+            
+            // Populate confirmed date dropdown with pregnancy check dates
+            const confirmedDateSelect = document.getElementById('editConfirmedDate');
+            confirmedDateSelect.innerHTML = '<option value="">-- Select Date --</option>';
+            
+            const pregCheck1 = formatDate(record['PREGNANCY CHECK DATE 1']);
+            const pregCheck2 = formatDate(record['PREGNANCY CHECK DATE 2']);
+            const pregCheck3 = formatDate(record['PREGNANCY CHECK DATE 3']);
+            
+            if (pregCheck1) {
+                const option = document.createElement('option');
+                option.value = pregCheck1;
+                option.textContent = pregCheck1 + ' (Check 1)';
+                confirmedDateSelect.appendChild(option);
+            }
+            if (pregCheck2) {
+                const option = document.createElement('option');
+                option.value = pregCheck2;
+                option.textContent = pregCheck2 + ' (Check 2)';
+                confirmedDateSelect.appendChild(option);
+            }
+            if (pregCheck3) {
+                const option = document.createElement('option');
+                option.value = pregCheck3;
+                option.textContent = pregCheck3 + ' (Check 3)';
+                confirmedDateSelect.appendChild(option);
+            }
+            
+            // Set current confirmed date if exists
+            const currentConfirmedDate = formatDate(record['CONFIRMED PREGNANT DATE']);
+            if (currentConfirmedDate) {
+                confirmedDateSelect.value = currentConfirmedDate;
+            }
+            
+            // Show modal
+            document.getElementById('editBreedingRecordModal').classList.add('active');
+            
+            // Add listener for confirmed date change to auto-calculate farrowing date
+            confirmedDateSelect.onchange = function() {
+                const selectedDate = this.value;
+                if (selectedDate) {
+                    const farrowingDate = addDays(selectedDate, 94);
+                    document.getElementById('editFarrowingDate').value = farrowingDate;
+                } else {
+                    document.getElementById('editFarrowingDate').value = '';
+                }
+            };
+        }
+        
+        function closeEditModal() {
+            document.getElementById('editBreedingRecordModal').classList.remove('active');
+        }
+        
+        async function submitEditBreedingRecordForm(event) {
+            event.preventDefault();
+            
+            const formData = {
+                recordId: document.getElementById('editRecordId').value,
+                pregnancyStatus: document.getElementById('editPregnancyStatus').value,
+                confirmedPregnantDate: document.getElementById('editConfirmedDate').value || '',
+                litterNo: document.getElementById('editLitterNo').value || '',
+                notes: document.getElementById('editNotes').value || ''
+            };
+            
+            console.log('Updating breeding record:', formData);
+            
+            showLoading(true);
+            
+            try {
+                const result = await callGoogleScript('updateBreedingRecord', formData);
+                
+                showLoading(false);
+                
+                if (result.success) {
+                    showToast(result.message || 'Breeding record updated successfully!', 'success');
+                    closeEditModal();
+                    await loadBreedingRecords(); // Refresh table
+                } else {
+                    showToast(result.message || 'Error updating breeding record', 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                console.error('Update error:', error);
+                showToast('Error updating record: ' + error.message, 'error');
+            }
+        }
+        
+        // ============================================
+        // AUTHENTICATION
+        // ============================================
+        
+        function authenticateUser(username, password) {
+            const validUsers = {
+                'admin': 'pass123',
+                'vet': 'vet123',
+                'user': 'user123'
+            };
+            
+            if (validUsers[username] && validUsers[username] === password) {
+                return {
+                    authenticated: true,
+                    status: 'success',
+                    user: username
+                };
+            } else {
+                return {
+                    authenticated: false,
+                    status: 'error',
+                    message: 'Invalid username or password'
+                };
+            }
+        }
+        
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+            
+            document.getElementById('loginSection').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+            
+            showSection('dashboardSection');
+        }
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing Vet Portal...');
+            console.log('DEV_MODE:', DEV_MODE);
+            console.log('GOOGLE_SCRIPT_URL:', GOOGLE_SCRIPT_URL);
+            
+            // Check if logged in
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                
+                // Pre-load sows and boars
+                loadSows();
+                loadBoars();
+            }
+            
+            // Password toggle
+            document.getElementById('passwordToggle').addEventListener('click', function() {
+                const passwordInput = document.getElementById('password');
+                const toggleIcon = document.getElementById('toggleIcon');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                toggleIcon.classList.toggle('fa-eye');
+                toggleIcon.classList.toggle('fa-eye-slash');
+            });
+            
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                const errorMessage = document.getElementById('errorMessage');
+                const successMessage = document.getElementById('successMessage');
+                const loadingIndicator = document.getElementById('loadingIndicator');
+                const loginButton = document.getElementById('loginButton');
+                
+                if (!username || !password) {
+                    errorMessage.textContent = 'Please enter both username and password.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                loadingIndicator.style.display = 'block';
+                errorMessage.style.display = 'none';
+                loginButton.disabled = true;
+                
+                setTimeout(() => {
+                    const authResult = authenticateUser(username, password);
+                    
+                    loadingIndicator.style.display = 'none';
+                    loginButton.disabled = false;
+                    
+                    if (authResult.authenticated) {
+                        successMessage.style.display = 'block';
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        sessionStorage.setItem('username', username);
+                        
+                        setTimeout(() => {
+                            document.getElementById('loginSection').style.display = 'none';
+                            document.getElementById('mainApp').style.display = 'block';
+                            successMessage.style.display = 'none';
+                            showToast(`Welcome ${username}!`, 'success');
+                            
+                            // Pre-load data
+                            loadSows();
+                            loadBoars();
+                        }, 1000);
+                    } else {
+                        errorMessage.textContent = authResult.message || 'Invalid username or password';
+                        errorMessage.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            errorMessage.style.display = 'none';
+                        }, 4000);
+                    }
+                }, 800);
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+                const nav = document.getElementById('mainNav');
+                nav.classList.toggle('active');
+                
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+            
+            // Category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    showSection(`${category}-subcategory`);
+                });
+            });
+            
+            // Form submissions
+            document.getElementById('addSowForm').addEventListener('submit', submitSowForm);
+            document.getElementById('addBoarForm').addEventListener('submit', submitBoarForm);
+            document.getElementById('addBreedingRecordForm').addEventListener('submit', submitBreedingRecordForm);
+            document.getElementById('editBreedingRecordForm').addEventListener('submit', submitEditBreedingRecordForm);
+            
+            // Remove error class on input
+            document.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('input', function() {
+                    this.classList.remove('error');
+                });
+            });
+            
+            // Search on Enter key
+            document.getElementById('searchBreedingRecords').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchBreedingRecordsTable();
+                }
+            });
+            
+            // Close modal on outside click
+            document.getElementById('editBreedingRecordModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeEditModal();
+                }
+            });
+            
+            console.log('✓ Vet Portal initialized');
+        });
+    </script>
+</body>
+</html>
